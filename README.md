@@ -8,7 +8,7 @@ Professional portfolio website for Ahmed Soumri, focused on Full Stack developme
 
 This repository contains the source code for [www.ahmedsoumri.com](https://www.ahmedsoumri.com), a multilingual personal brand website built to present professional experience, technical skills, selected projects, CV access, and contact paths.
 
-The portfolio is designed as a static-first website with centralized content files. This keeps the project easy to maintain without requiring a backend or CMS.
+The portfolio is designed as a static-first website with centralized content files. Most content is static and does not require a CMS; a Next.js server route handles contact-form email delivery.
 
 ## Key Features
 
@@ -79,6 +79,18 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Contact form configuration
+
+The contact form calls `POST /api/contact` (implemented in `src/app/api/contact/route.ts`). The route validates the request and uses Nodemailer to deliver the email.
+
+Set these server-only environment variables in `.env.local` for local development or in your deployment provider’s environment configuration:
+
+- `GMAIL_USER`: the configured sending account.
+- `GMAIL_APP_PASSWORD`: the Gmail app password used by Nodemailer.
+- `CONTACT_TO_EMAIL`: the receiving email address.
+
+Never commit an app password or expose it in a browser-facing environment variable. The site can display its portfolio content without the email configuration, but contact submissions will fail until it is configured.
 
 ## Available Scripts
 
